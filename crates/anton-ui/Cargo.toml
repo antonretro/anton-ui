@@ -1,0 +1,9 @@
+[package]
+name = "anton-ui"
+version.workspace = true
+edition.workspace = true
+description = "Shared AntonOS / AntonSuite theme, chrome, and file UX for Rust desktop apps"
+
+[dependencies]
+eframe.workspace = true
+rfd.workspace = true

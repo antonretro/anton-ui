@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/anton-ui",
+    "apps/anton-template",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["wgpu", "default_fonts", "persistence"] }
+wgpu = { version = "24", default-features = false, features = ["dx12", "wgsl"] }
+rfd = "0.15"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

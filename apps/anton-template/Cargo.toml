@@ -1,0 +1,9 @@
+[package]
+name = "anton-template"
+version.workspace = true
+edition.workspace = true
+description = "Starter template for any new AntonSuite desktop app"
+
+[dependencies]
+anton-ui = { path = "../../crates/anton-ui" }
+eframe.workspace = true

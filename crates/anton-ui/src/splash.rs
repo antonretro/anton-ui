@@ -146,7 +146,7 @@ impl SplashState {
         for i in 0..4 {
             let phase = (t / 2.6 + i as f32 * 0.25).fract();
             let r = art_w * (0.20 + 0.46 * phase);
-            let a = (phase * std::f32::consts::PI).sin() * 0.20 * span(t, 0.2, 0.7);
+            let a = (phase * std::f32::consts::PI).sin() * 0.12 * span(t, 0.2, 0.7);
             ap.circle_stroke(focal, r, Stroke::new(1.0_f32, white(a)));
         }
 

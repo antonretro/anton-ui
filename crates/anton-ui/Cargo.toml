@@ -5,5 +5,6 @@ edition.workspace = true
 description = "Shared AntonOS / AntonSuite theme, chrome, and file UX for Rust desktop apps"
 
 [dependencies]
-eframe.workspace = true
+# No renderer feature here: each app picks wgpu or glow for itself.
+eframe = { version = "0.31", default-features = false }
 rfd.workspace = true

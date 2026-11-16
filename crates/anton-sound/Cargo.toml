@@ -2,6 +2,6 @@
 name = "anton-sound"
 version.workspace = true
 edition.workspace = true
-description = "The AntonSuite start-up tune, synthesised in code with no dependencies"
+description = "The AntonSuite start-up tune, as short recordings kept in the crate, with no dependencies"
 
 [dependencies]

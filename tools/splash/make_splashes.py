@@ -138,12 +138,17 @@ def sym_music(d, s):    # two beamed notes
     d.polygon([(-0.44 * s, -0.68 * s), (0.78 * s, -0.96 * s), (0.78 * s, -0.6 * s), (-0.44 * s, -0.32 * s)], fill=255)
 
 
-def sym_studio(d, s):   # a staircase of level blocks
+def sym_studio(d, s):   # a staircase of level blocks under a crescent moon
     g, b = 0.68 * s, 0.6 * s
     for row, first in enumerate((2, 1, 0)):
         for col in range(first, 3):
             x, y = (col - 1.5) * g + (g - b) / 2, (row - 1.5) * g + (g - b) / 2
             d.rounded_rectangle([x, y, x + b, y + b], radius=int(0.09 * s), fill=255)
+    # The moon sits in the open corner; a second circle bites the crescent out.
+    mx, my, r = -0.62 * s, -0.66 * s, 0.38 * s
+    d.ellipse([mx - r, my - r, mx + r, my + r], fill=255)
+    bx, by, br = mx + 0.17 * s, my - 0.11 * s, 0.32 * s
+    d.ellipse([bx - br, by - br, bx + br, by + br], fill=0)
 
 
 def sym_sheets(d, s):

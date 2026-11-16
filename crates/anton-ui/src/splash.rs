@@ -96,6 +96,13 @@ impl SplashState {
     /// once the splash has finished. A click, Space or Esc ends it early.
     /// Returns whether it is still showing.
     pub fn show(&mut self, ctx: &egui::Context, s: &Splash) -> bool {
+        self.show_named(ctx, s, "Anton")
+    }
+
+    /// The same splash for an app whose name does not start with "Anton":
+    /// `first` is the white part of the name, e.g. "SMW " for SMW Studio.
+    /// Spaces at its end are kept as a gap before the coloured part.
+    pub fn show_named(&mut self, ctx: &egui::Context, s: &Splash, first: &str) -> bool {
         let Some(started) = self.started else { return false };
         let t = started.elapsed().as_secs_f32();
         if t >= SECONDS {
@@ -197,8 +204,10 @@ impl SplashState {
         let name_in = ease_out(span(t, 0.10, 0.50));
         let slide = -14.0 * u * (1.0 - name_in);
         let big = FontId::new(46.0 * u, FontFamily::Name(theme::BOLD.into()));
-        let first = lp.text(at(44.0, 92.0) + Vec2::new(slide, 0.0), Align2::LEFT_TOP, "Anton", big.clone(), text(Color32::WHITE, name_in));
-        lp.text(Pos2::new(first.right(), first.top()), Align2::LEFT_TOP, s.app, big, text(s.accent, name_in));
+        let word = first.trim_end();
+        let gap = (first.len() - word.len()) as f32 * ctx.fonts(|f| f.glyph_width(&big, ' '));
+        let first = lp.text(at(44.0, 92.0) + Vec2::new(slide, 0.0), Align2::LEFT_TOP, word, big.clone(), text(Color32::WHITE, name_in));
+        lp.text(Pos2::new(first.right() + gap, first.top()), Align2::LEFT_TOP, s.app, big, text(s.accent, name_in));
 
         let body = FontId::new(13.0 * u, FontFamily::Proportional);
         let sub_in = ease_out(span(t, 0.26, 0.66));

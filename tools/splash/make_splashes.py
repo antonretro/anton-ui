@@ -44,12 +44,15 @@ APPS = [
     ("Music",  (236, 72, 153),  (245, 190, 60),  "Music maker"),
     ("Sheets", (72, 199, 120),  (20, 200, 170),  "Spreadsheets"),
     ("Clean",  (56, 189, 248),  (72, 199, 120),  "File clean-up"),
+    ("Animate", (132, 204, 22), (20, 200, 170),  "Animation maker"),
+    ("Player", (245, 158, 11),  (255, 45, 85),   "Video and music player"),
     ("Studio", (245, 190, 60),  (56, 189, 248),  "Level editor"),
+    ("Wad",    (56, 189, 248),  (228, 228, 233), "Channel maker"),
 ]
 
 # Apps whose name is not "Anton" + the word above: the white part of the name,
 # and the file name its pictures are saved under.
-OTHER_NAMES = {"Studio": ("SMW ", "smwstudio")}
+OTHER_NAMES = {"Studio": ("SMW ", "smwstudio"), "Wad": ("WAD ", "wadstudio", "Studio")}
 
 
 def font(name, size):
@@ -151,6 +154,32 @@ def sym_studio(d, s):   # a staircase of level blocks under a crescent moon
     d.ellipse([bx - br, by - br, bx + br, by + br], fill=0)
 
 
+def sym_wad(d, s):      # a channel tile with a play mark, and a row of small tiles under it
+    w = int(0.12 * s)
+    d.rounded_rectangle([-s, -0.92 * s, s, 0.34 * s], radius=int(0.2 * s), outline=255, width=w)
+    d.polygon([(-0.2 * s, -0.62 * s), (0.34 * s, -0.29 * s), (-0.2 * s, 0.04 * s)], fill=255)
+    for i in range(3):
+        x = (-1.0 + i * 0.7) * s
+        d.rounded_rectangle([x, 0.56 * s, x + 0.6 * s, 0.96 * s], radius=int(0.1 * s), fill=255)
+
+
+def sym_animate(d, s):  # a ball bouncing along its path: three keyframes
+    pts = [(-0.95 * s + 1.9 * s * i / 40, 0.62 * s - abs(math.sin(math.pi * 2 * i / 40)) * (1.25 * s if i < 20 else 0.8 * s)) for i in range(41)]
+    for i in range(0, 40, 2):
+        d.line([pts[i], pts[i + 1]], fill=255, width=int(0.07 * s))
+    for (x, y), r in ((pts[0], 0.16), (pts[20], 0.2), (pts[30], 0.34)):
+        d.ellipse([x - r * s, y - r * s, x + r * s, y + r * s], fill=255)
+    d.line([(-s, 0.86 * s), (s, 0.86 * s)], fill=255, width=int(0.1 * s))
+
+
+def sym_player(d, s):   # a play triangle in a ring, with a progress line under it
+    r = 0.8 * s
+    d.ellipse([-r, -s, r, -s + 2 * r], outline=255, width=int(0.12 * s))
+    d.polygon([(-0.22 * s, -0.56 * s), (0.4 * s, -0.2 * s), (-0.22 * s, 0.16 * s)], fill=255)
+    d.line([(-0.8 * s, 0.9 * s), (0.8 * s, 0.9 * s)], fill=255, width=int(0.1 * s))
+    d.ellipse([-0.2 * s, 0.74 * s, 0.12 * s, 1.06 * s], fill=255)
+
+
 def sym_sheets(d, s):
     d.rounded_rectangle([-s, -0.8 * s, s, 0.8 * s], radius=int(0.12 * s), outline=255, width=int(0.12 * s))
     for f in (-0.27, 0.27):
@@ -176,7 +205,7 @@ def sym_clean(d, s):    # three sparkles
 
 SYMBOLS = {"Cut": sym_cut, "Record": sym_record, "Photo": sym_photo, "Docs": sym_docs,
            "Slides": sym_slides, "Audio": sym_audio, "Music": sym_music, "Sheets": sym_sheets, "Clean": sym_clean,
-           "Studio": sym_studio}
+           "Studio": sym_studio, "Animate": sym_animate, "Player": sym_player, "Wad": sym_wad}
 
 
 class Shift:
@@ -347,7 +376,8 @@ def preview(base, app, accent, tagline):
     x = 44 * S
     first = OTHER_NAMES.get(app, ("Anton", ""))[0]
     d.text((x, 92 * S), first, font=bold, fill=(255, 255, 255, 255))
-    d.text((x + d.textlength(first, font=bold), 92 * S), app, font=bold, fill=accent + (255,))
+    shown = OTHER_NAMES[app][2] if len(OTHER_NAMES.get(app, ())) > 2 else app   # the coloured word, if not the key
+    d.text((x + d.textlength(first, font=bold), 92 * S), shown, font=bold, fill=accent + (255,))
     d.text((x + 2 * S, 160 * S), tagline, font=reg, fill=(190, 190, 198, 255))
     d.text((x + 2 * S, 182 * S), "Version 0.3.0", font=reg, fill=(138, 138, 148, 255))
     d.text((x + 2 * S, 508 * S), "Loading title presets...", font=reg, fill=(190, 190, 198, 255))
@@ -374,6 +404,8 @@ def main():
         preview(card(app, accent, second, True), app, accent, tagline).save(os.path.join(OUT, name + "-preview.png"))
         ic = icon(app, accent, second)
         ic.save(os.path.join(ICONS, name + ".png"))
+        with open(os.path.join(ICONS, name + "-64.rgba"), "wb") as f:   # the window icon
+            f.write(ic.convert("RGBA").resize((64, 64), Image.LANCZOS).tobytes())
         ic.save(os.path.join(ICONS, name + ".ico"), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
         print("wrote", name)
 

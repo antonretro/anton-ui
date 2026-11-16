@@ -14,6 +14,7 @@ pub enum App {
     Docs,
     Slides,
     Audio,
+    Music,
     Sheets,
     Clean,
     /// Any other app: ends on the home note.
@@ -40,6 +41,7 @@ impl App {
             App::Docs => 698.46,    // F5
             App::Slides => 830.61,  // A flat 5
             App::Audio => 1396.91,  // F6
+            App::Music => 523.25,   // C5: low and warm
             App::Sheets => 587.33,  // D5
             App::Clean => 1567.98,  // G6
             App::Other => 1244.51,  // E flat 6: home
@@ -147,7 +149,7 @@ pub fn startup_jingle(rate: u32, app: App) -> Vec<f32> {
 mod tests {
     use super::*;
 
-    const ALL: [App; 9] = [App::Cut, App::Record, App::Photo, App::Docs, App::Slides, App::Audio, App::Sheets, App::Clean, App::Other];
+    const ALL: [App; 10] = [App::Cut, App::Record, App::Photo, App::Docs, App::Slides, App::Audio, App::Music, App::Sheets, App::Clean, App::Other];
 
     #[test]
     fn right_length_and_level_for_every_app() {

@@ -41,6 +41,7 @@ APPS = [
     ("Docs",   (79, 140, 255),  (56, 189, 248),  "Writing and scripts"),
     ("Slides", (255, 122, 26),  (245, 190, 60),  "Presentations"),
     ("Audio",  (20, 200, 170),  (79, 140, 255),  "Audio editor"),
+    ("Music",  (236, 72, 153),  (245, 190, 60),  "Music maker"),
     ("Sheets", (72, 199, 120),  (20, 200, 170),  "Spreadsheets"),
     ("Clean",  (56, 189, 248),  (72, 199, 120),  "File clean-up"),
 ]
@@ -124,6 +125,14 @@ def sym_audio(d, s):
         d.rounded_rectangle([x - 0.08 * s, -hgt * s, x + 0.08 * s, hgt * s], radius=int(0.08 * s), fill=255)
 
 
+def sym_music(d, s):    # two beamed notes
+    w = int(0.13 * s)
+    for x, top in ((-0.38 * s, -0.62 * s), (0.72 * s, -0.9 * s)):
+        d.line([(x, top), (x, 0.52 * s)], fill=255, width=w)
+        d.ellipse([x - 0.52 * s, 0.26 * s, x + 0.06 * s, 0.82 * s], fill=255)
+    d.polygon([(-0.44 * s, -0.68 * s), (0.78 * s, -0.96 * s), (0.78 * s, -0.6 * s), (-0.44 * s, -0.32 * s)], fill=255)
+
+
 def sym_sheets(d, s):
     d.rounded_rectangle([-s, -0.8 * s, s, 0.8 * s], radius=int(0.12 * s), outline=255, width=int(0.12 * s))
     for f in (-0.27, 0.27):
@@ -148,7 +157,7 @@ def sym_clean(d, s):    # three sparkles
 
 
 SYMBOLS = {"Cut": sym_cut, "Record": sym_record, "Photo": sym_photo, "Docs": sym_docs,
-           "Slides": sym_slides, "Audio": sym_audio, "Sheets": sym_sheets, "Clean": sym_clean}
+           "Slides": sym_slides, "Audio": sym_audio, "Music": sym_music, "Sheets": sym_sheets, "Clean": sym_clean}
 
 
 class Shift:

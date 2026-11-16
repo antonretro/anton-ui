@@ -46,6 +46,7 @@ APPS = [
     ("Clean",  (56, 189, 248),  (72, 199, 120),  "File clean-up"),
     ("Animate", (132, 204, 22), (20, 200, 170),  "Animation maker"),
     ("Player", (245, 158, 11),  (255, 45, 85),   "Video and music player"),
+    ("Suite",  (230, 0, 18),    (168, 85, 247),  "Creative apps"),
     ("Studio", (245, 190, 60),  (56, 189, 248),  "Level editor"),
     ("Wad",    (56, 189, 248),  (228, 228, 233), "Channel maker"),
 ]
@@ -180,6 +181,17 @@ def sym_player(d, s):   # a play triangle in a ring, with a progress line under 
     d.ellipse([-0.2 * s, 0.74 * s, 0.12 * s, 1.06 * s], fill=255)
 
 
+def sym_suite(d, s):    # the family: a grid of app tiles, one lit larger
+    g, b = 0.68 * s, 0.56 * s
+    for row in range(3):
+        for col in range(3):
+            if row < 2 and col > 0:
+                continue
+            x, y = (col - 1.5) * g + (g - b) / 2, (row - 1.5) * g + (g - b) / 2
+            d.rounded_rectangle([x, y, x + b, y + b], radius=int(0.14 * s), fill=255)
+    d.rounded_rectangle([-0.5 * g + (g - b) / 2, -1.5 * g + (g - b) / 2, 1.5 * g - (g - b) / 2, 0.5 * g - (g - b) / 2], radius=int(0.2 * s), fill=255)
+
+
 def sym_sheets(d, s):
     d.rounded_rectangle([-s, -0.8 * s, s, 0.8 * s], radius=int(0.12 * s), outline=255, width=int(0.12 * s))
     for f in (-0.27, 0.27):
@@ -205,7 +217,7 @@ def sym_clean(d, s):    # three sparkles
 
 SYMBOLS = {"Cut": sym_cut, "Record": sym_record, "Photo": sym_photo, "Docs": sym_docs,
            "Slides": sym_slides, "Audio": sym_audio, "Music": sym_music, "Sheets": sym_sheets, "Clean": sym_clean,
-           "Studio": sym_studio, "Animate": sym_animate, "Player": sym_player, "Wad": sym_wad}
+           "Studio": sym_studio, "Animate": sym_animate, "Player": sym_player, "Suite": sym_suite, "Wad": sym_wad}
 
 
 class Shift:

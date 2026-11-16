@@ -1,0 +1,7 @@
+[package]
+name = "anton-sound"
+version.workspace = true
+edition.workspace = true
+description = "The AntonSuite start-up tune, synthesised in code with no dependencies"
+
+[dependencies]

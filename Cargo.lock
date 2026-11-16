@@ -82,6 +82,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "anton-sound"
+version = "0.1.0"
+
+[[package]]
 name = "anton-template"
 version = "0.1.0"
 dependencies = [

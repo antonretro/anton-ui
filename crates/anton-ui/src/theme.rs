@@ -97,7 +97,9 @@ pub const FONT_TITLE: f32 = 12.5;
 pub const FONT_HEADING: f32 = 14.0;
 
 /// Font family of the semibold interface face, for titles.
-const STRONG: &str = "ui-strong";
+pub const STRONG: &str = "ui-strong";
+/// Font family of the bold interface face, for big names such as the splash.
+pub const BOLD: &str = "ui-bold";
 
 pub fn title_font() -> FontId {
     FontId::new(FONT_TITLE, FontFamily::Name(STRONG.into()))
@@ -124,7 +126,14 @@ pub fn install_fonts(fonts: &mut egui::FontDefinitions) {
         fonts.font_data.insert(STRONG.into(), Arc::new(egui::FontData::from_owned(bytes)));
         strong.insert(0, STRONG.into());
     }
+    // Bold falls back to semibold, then to the ordinary face.
+    let mut bold = strong.clone();
+    if let Some(bytes) = read("segoeuib.ttf") {
+        fonts.font_data.insert(BOLD.into(), Arc::new(egui::FontData::from_owned(bytes)));
+        bold.insert(0, BOLD.into());
+    }
     fonts.families.insert(FontFamily::Name(STRONG.into()), strong);
+    fonts.families.insert(FontFamily::Name(BOLD.into()), bold);
 }
 
 /// Fonts and look in one call, for an app with no fonts of its own to add.

@@ -44,7 +44,12 @@ APPS = [
     ("Music",  (236, 72, 153),  (245, 190, 60),  "Music maker"),
     ("Sheets", (72, 199, 120),  (20, 200, 170),  "Spreadsheets"),
     ("Clean",  (56, 189, 248),  (72, 199, 120),  "File clean-up"),
+    ("Studio", (245, 190, 60),  (56, 189, 248),  "Level editor"),
 ]
+
+# Apps whose name is not "Anton" + the word above: the white part of the name,
+# and the file name its pictures are saved under.
+OTHER_NAMES = {"Studio": ("SMW ", "smwstudio")}
 
 
 def font(name, size):
@@ -133,6 +138,14 @@ def sym_music(d, s):    # two beamed notes
     d.polygon([(-0.44 * s, -0.68 * s), (0.78 * s, -0.96 * s), (0.78 * s, -0.6 * s), (-0.44 * s, -0.32 * s)], fill=255)
 
 
+def sym_studio(d, s):   # a staircase of level blocks
+    g, b = 0.68 * s, 0.6 * s
+    for row, first in enumerate((2, 1, 0)):
+        for col in range(first, 3):
+            x, y = (col - 1.5) * g + (g - b) / 2, (row - 1.5) * g + (g - b) / 2
+            d.rounded_rectangle([x, y, x + b, y + b], radius=int(0.09 * s), fill=255)
+
+
 def sym_sheets(d, s):
     d.rounded_rectangle([-s, -0.8 * s, s, 0.8 * s], radius=int(0.12 * s), outline=255, width=int(0.12 * s))
     for f in (-0.27, 0.27):
@@ -157,7 +170,8 @@ def sym_clean(d, s):    # three sparkles
 
 
 SYMBOLS = {"Cut": sym_cut, "Record": sym_record, "Photo": sym_photo, "Docs": sym_docs,
-           "Slides": sym_slides, "Audio": sym_audio, "Music": sym_music, "Sheets": sym_sheets, "Clean": sym_clean}
+           "Slides": sym_slides, "Audio": sym_audio, "Music": sym_music, "Sheets": sym_sheets, "Clean": sym_clean,
+           "Studio": sym_studio}
 
 
 class Shift:
@@ -326,8 +340,9 @@ def preview(base, app, accent, tagline):
     bold, semi, reg = font("segoeuib.ttf", 46 * S), font("seguisb.ttf", 13 * S), font("segoeui.ttf", 13 * S)
     small = font("segoeui.ttf", 11 * S)
     x = 44 * S
-    d.text((x, 92 * S), "Anton", font=bold, fill=(255, 255, 255, 255))
-    d.text((x + d.textlength("Anton", font=bold), 92 * S), app, font=bold, fill=accent + (255,))
+    first = OTHER_NAMES.get(app, ("Anton", ""))[0]
+    d.text((x, 92 * S), first, font=bold, fill=(255, 255, 255, 255))
+    d.text((x + d.textlength(first, font=bold), 92 * S), app, font=bold, fill=accent + (255,))
     d.text((x + 2 * S, 160 * S), tagline, font=reg, fill=(190, 190, 198, 255))
     d.text((x + 2 * S, 182 * S), "Version 0.3.0", font=reg, fill=(138, 138, 148, 255))
     d.text((x + 2 * S, 508 * S), "Loading title presets...", font=reg, fill=(190, 190, 198, 255))
@@ -345,7 +360,7 @@ def main():
     for app, accent, second, tagline in APPS:
         if only and app.lower() not in only:
             continue
-        name = "anton" + app.lower()
+        name = OTHER_NAMES[app][1] if app in OTHER_NAMES else "anton" + app.lower()
         with open(os.path.join(OUT, name + ".rgba"), "wb") as f:
             f.write(card(app, accent, second, False).tobytes())
         spr = Image.fromarray(symbol(app, accent, 3), "RGBA").resize((SYMBOL, SYMBOL), Image.LANCZOS)

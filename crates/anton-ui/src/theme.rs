@@ -134,6 +134,7 @@ pub fn install_fonts(fonts: &mut egui::FontDefinitions) {
     }
     fonts.families.insert(FontFamily::Name(STRONG.into()), strong);
     fonts.families.insert(FontFamily::Name(BOLD.into()), bold);
+    crate::icons::install(fonts);
 }
 
 /// Fonts and look in one call, for an app with no fonts of its own to add.

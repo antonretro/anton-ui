@@ -8,3 +8,5 @@ description = "Shared AntonOS / AntonSuite theme, chrome, and file UX for Rust d
 # No renderer feature here: each app picks wgpu or glow for itself.
 eframe = { version = "0.31", default-features = false }
 rfd.workspace = true
+# Phosphor icons (MIT). The one icon set for every Anton app.
+egui-phosphor = { version = "0.9", default-features = false, features = ["regular", "fill"] }

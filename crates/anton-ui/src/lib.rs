@@ -1,4 +1,5 @@
 pub mod chrome;
+pub mod icons;
 pub mod splash;
 pub mod theme;
 

@@ -119,14 +119,6 @@ pub fn install_fonts(fonts: &mut egui::FontDefinitions) {
         base.insert(0, "ui".into());
         fonts.families.insert(FontFamily::Proportional, base.clone());
     }
-    // Segoe UI Symbol as the backup for arrows, ticks, shapes and other
-    // symbols the faces above lack, so a stray one shows instead of a box.
-    // (Segoe UI Emoji is left out: 12 MB for a few pictures.)
-    if let Some(bytes) = read("seguisym.ttf") {
-        fonts.font_data.insert("ui-symbols".into(), Arc::new(egui::FontData::from_owned(bytes)));
-        base.push("ui-symbols".into());
-        fonts.families.insert(FontFamily::Proportional, base.clone());
-    }
     // Always define the family, even without the file, so titles never ask
     // for one that is not there.
     let mut strong = base;
@@ -143,6 +135,23 @@ pub fn install_fonts(fonts: &mut egui::FontDefinitions) {
     fonts.families.insert(FontFamily::Name(STRONG.into()), strong);
     fonts.families.insert(FontFamily::Name(BOLD.into()), bold);
     crate::icons::install(fonts);
+    // Segoe UI Symbol as the very last backup for arrows, ticks, shapes and
+    // other symbols the faces above lack, so a stray one shows instead of a
+    // box. It must come after Phosphor: it has its own pictures on the same
+    // private codes, which would otherwise replace the icons.
+    // (Segoe UI Emoji is left out: 12 MB for a few pictures.)
+    if let Some(bytes) = read("seguisym.ttf") {
+        fonts.font_data.insert("ui-symbols".into(), Arc::new(egui::FontData::from_owned(bytes)));
+        for family in [FontFamily::Proportional, FontFamily::Name(STRONG.into()), FontFamily::Name(BOLD.into())] {
+            if let Some(chain) = fonts.families.get_mut(&family) {
+                if !chain.iter().any(|f| f == "phosphor") {
+                    // Second, ahead of egui's icon font (see icons::install).
+                    chain.insert(1.min(chain.len()), "phosphor".into());
+                }
+                chain.push("ui-symbols".into());
+            }
+        }
+    }
 }
 
 /// Fonts and look in one call, for an app with no fonts of its own to add.

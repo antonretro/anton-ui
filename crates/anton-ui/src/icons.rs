@@ -178,9 +178,13 @@ pub fn install(fonts: &mut FontDefinitions) {
         fonts.font_data.insert(name.into(), Arc::new(FontData::from_static(variant.font_bytes())));
         fonts.families.insert(FontFamily::Name(name.into()), vec![name.into()]);
     }
-    // Last in the ordinary text chain, so `Icon::label` works in any widget.
+    // In the ordinary text chain, so `Icon::label` works in any widget. Second,
+    // straight after the interface face (which sets the line height): egui's
+    // own icon font and Ubuntu have other pictures on 34 of Phosphor's private
+    // codes, so Phosphor must come before them. It holds only private codes,
+    // so ordinary text is unchanged.
     if let Some(chain) = fonts.families.get_mut(&FontFamily::Proportional) {
-        chain.push(REGULAR.into());
+        chain.insert(1.min(chain.len()), REGULAR.into());
     }
 }
 

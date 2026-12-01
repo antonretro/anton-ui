@@ -119,6 +119,14 @@ pub fn install_fonts(fonts: &mut egui::FontDefinitions) {
         base.insert(0, "ui".into());
         fonts.families.insert(FontFamily::Proportional, base.clone());
     }
+    // Segoe UI Symbol as the backup for arrows, ticks, shapes and other
+    // symbols the faces above lack, so a stray one shows instead of a box.
+    // (Segoe UI Emoji is left out: 12 MB for a few pictures.)
+    if let Some(bytes) = read("seguisym.ttf") {
+        fonts.font_data.insert("ui-symbols".into(), Arc::new(egui::FontData::from_owned(bytes)));
+        base.push("ui-symbols".into());
+        fonts.families.insert(FontFamily::Proportional, base.clone());
+    }
     // Always define the family, even without the file, so titles never ask
     // for one that is not there.
     let mut strong = base;

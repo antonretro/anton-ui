@@ -19,6 +19,8 @@ pub enum Icon {
     ToEnd,
     Record,
     Stop,
+    /// Play again from the start when the end is reached.
+    Loop,
     // Edit actions
     Blade,
     Trash,
@@ -58,8 +60,8 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for tests and the gallery.
-    pub const ALL: [Icon; 38] = [
-        Icon::Play, Icon::Pause, Icon::ToStart, Icon::ToEnd, Icon::Record, Icon::Stop,
+    pub const ALL: [Icon; 39] = [
+        Icon::Play, Icon::Pause, Icon::ToStart, Icon::ToEnd, Icon::Record, Icon::Stop, Icon::Loop,
         Icon::Blade, Icon::Trash, Icon::Undo, Icon::Redo, Icon::Plus, Icon::Minus, Icon::Close, Icon::Check,
         Icon::Search, Icon::Import, Icon::Ship, Icon::Link, Icon::Group, Icon::Connect, Icon::Append,
         Icon::Transition, Icon::Left, Icon::Right, Icon::Home, Icon::Calendar, Icon::Ideas, Icon::Pool,
@@ -78,6 +80,7 @@ impl Icon {
             Icon::Stop => regular::STOP,
             Icon::Blade => regular::SCISSORS,
             Icon::Trash => regular::TRASH,
+            Icon::Loop => regular::REPEAT,
             Icon::Undo => regular::ARROW_U_UP_LEFT,
             Icon::Redo => regular::ARROW_U_UP_RIGHT,
             Icon::Plus => regular::PLUS,
@@ -120,6 +123,7 @@ impl Icon {
             Icon::ToEnd => fill::SKIP_FORWARD,
             Icon::Record => fill::RECORD,
             Icon::Stop => fill::STOP,
+            Icon::Loop => fill::REPEAT,
             Icon::Blade => fill::SCISSORS,
             Icon::Trash => fill::TRASH,
             Icon::Undo => fill::ARROW_U_UP_LEFT,
